@@ -1,0 +1,164 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airline Dashboard</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Airline System</h2>
+
+    <nav>
+        <button class="buttons active" onclick="showPage('airlines')">Airlines</button>
+        <button class="buttons" onclick="showPage('aircraft')">Aircraft</button>
+        <button class="buttons" onclick="showPage('employees')">Employees</button>
+        <button class="buttons" onclick="showPage('routes')">Routes</button>
+        <button class="buttons" onclick="showPage('transactions')">Transactions</button>
+    </nav>
+</div>
+
+<div class="main">
+
+    <!-- AIRLINES -->
+    <div class="page active" id="page-airlines">
+
+        <h1>Airlines</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Airline Name</th>
+                    <th>Address</th>
+                    <th>Contact Person</th>
+                    <th>Phone</th>
+                    <th>Balance</th>
+                </tr>
+            </thead>
+
+            <tbody id="airlines-tbody">
+                <tr>
+                    <td colspan="6">Loading...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+
+    <!-- AIRCRAFT -->
+    <div class="page" id="page-aircraft">
+
+        <h1>Aircraft</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Model</th>
+                    <th>Capacity</th>
+                    <th>Airline</th>
+                </tr>
+            </thead>
+
+            <tbody id="aircraft-tbody">
+                <tr>
+                    <td colspan="4">Loading...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+
+    <!-- EMPLOYEES -->
+    <div class="page" id="page-employees">
+
+        <h1>Employees</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Birth Date</th>
+                    <th>Gender</th>
+                    <th>Position</th>
+                    <th>Airline</th>
+                </tr>
+            </thead>
+
+            <tbody id="employees-tbody">
+                <tr>
+                    <td colspan="6">Loading...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+
+    <!-- ROUTES -->
+    <div class="page" id="page-routes">
+
+        <h1>Routes</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Origin</th>
+                    <th>Destination</th>
+                    <th>Distance</th>
+                    <th>Classification</th>
+                </tr>
+            </thead>
+
+            <tbody id="routes-tbody">
+                <tr>
+                    <td colspan="5">Loading...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+
+    <!-- TRANSACTIONS -->
+    <div class="page" id="page-transactions">
+
+        <h1>Transactions</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                    <th>Airline ID</th>
+                </tr>
+            </thead>
+
+            <tbody id="transactions-tbody">
+                <tr>
+                    <td colspan="6">Loading...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<script src="home.js"></script>
+
+</body>
+</html>
+
+
