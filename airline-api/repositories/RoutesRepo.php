@@ -25,3 +25,15 @@ function DeleteRouteRepo($conn , $id){
     $delete->execute([$id]);
     return $delete->rowCount() >0;
 }
+
+function CreateRouteRepo($conn, $origin, $destination, $distance, $classification) {
+    $insert = $conn->prepare("INSERT INTO routes (origin, destination, distance, classification) VALUES (?, ?, ?, ?)");
+    $insert->execute([$origin, $destination, $distance, $classification]);
+    return $conn->lastInsertId();
+}
+
+function AssignAircraftToRouteRepo($conn, $aircraft_id, $route_id, $departure_datetime, $arrival_datetime, $passengers_count, $ticket_price) {
+    $insert = $conn->prepare("INSERT INTO aircraft_routes (aircraft_id, route_id, departure_datetime, arrival_datetime, passengers_count, ticket_price) VALUES (?, ?, ?, ?, ?, ?)");
+    $insert->execute([$aircraft_id, $route_id, $departure_datetime, $arrival_datetime, $passengers_count, $ticket_price]);
+    return $conn->lastInsertId();
+}

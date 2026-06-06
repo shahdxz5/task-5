@@ -1,13 +1,13 @@
 <?php
 require __DIR__ . "/../repositories/airlineRepo.php";
-require __DIR__ . "/../helper/response.php";
+require __DIR__ . "/../helpers/response.php";
 function GetAirlines($connection)
 {
     if (isset($_GET["name"])) {
         $name = $_GET["name"];
-        $result = GetAirlinesByName($connection, $name);
+        $result = GetAirlineByNameRepo($connection, $name);
     } else {
-        $result = GetAllAirlines($connection);
+        $result = GetAllAirlinesRepo($connection);
     }
     if ($result) {
         response(200, "airlines retrieved successfully", $result);
@@ -62,11 +62,43 @@ function DeleteAirline($connection)
 {
     $id = $_GET["id"];
 
-    $result = DeleteAirlineRepo($connection, $id);
+    try {
+        $result = DeleteAirlineRepo($connection, $id);
 
-    if ($result) {
-        response(200, "airline deleted");
+        if ($result) {
+            response(200, "airline deleted");
+        } else {
+            response(404, "airline not found");
+        }
+    } catch (PDOException $e) {
+        if ($e->getCode() == '23000' || strpos($e->getMessage(), '1451') !== false) {
+            response(400, "Cannot delete airline: it has associated aircraft, employees, or transactions.");
+        }
+        response(500, "Database error: " . $e->getMessage());
+    }
+}
+
+function CreateAirline($connection)
+{
+    $body = getRequestBody();
+    if (empty($body)) {
+        response(400, "all fields required");
+    }
+    $name = $body["airline_name"] ?? null;
+    $address = $body["address"] ?? null;
+    $contact_person = $body["contact_person"] ?? null;
+    $phone_number = $body["phone_number"] ?? null;
+    $current_balance = $body["current_balance"] ?? 0;
+
+    if (!$name || !$address || !$contact_person || !$phone_number) {
+        response(400, "missing required fields");
+    }
+
+    $newId = CreateAirlineRepo($connection, $name, $address, $contact_person, $phone_number, $current_balance);
+    if ($newId) {
+        $airline = GetAirlineByIdRepo($connection, $newId);
+        response(201, "airline created", $airline);
     } else {
-        response(500, "airline cannot be deleted");
+        response(500, "airline couldn't be created");
     }
 }

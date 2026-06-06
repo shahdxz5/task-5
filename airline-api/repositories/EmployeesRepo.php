@@ -31,3 +31,9 @@ function DeleteEmployeeRepo($conn , $id){
     $delete->execute([$id]);
     return $delete->rowCount() >0;
 }
+
+function CreateEmployeeRepo($conn, $name, $birth_date, $gender, $position, $airline_id) {
+    $stmt = $conn->prepare("INSERT INTO employees (name, birth_date, gender, position, airline_id) VALUES (?, ?, ?, ?, ?)");
+    $stmt->execute([$name, $birth_date, $gender, $position, $airline_id]);
+    return $conn->lastInsertId();
+}

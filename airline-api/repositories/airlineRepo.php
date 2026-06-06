@@ -27,3 +27,9 @@ function DeleteAirlineRepo($conn , $id){
     $delete->execute([$id]);
     return $delete->rowCount() >0;
 }
+
+function CreateAirlineRepo($conn, $name, $address, $contact_person, $phone_number, $current_balance) {
+    $stmt = $conn->prepare("INSERT INTO airlines (airline_name, address, contact_person, phone_number, current_balance) VALUES (?, ?, ?, ?, ?)");
+    $stmt->execute([$name, $address, $contact_person, $phone_number, $current_balance]);
+    return $conn->lastInsertId();
+}

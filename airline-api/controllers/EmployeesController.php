@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../repositories/EmployeesRepo.php';
+require_once __DIR__ . '/../repositories/airlineRepo.php';
 require_once __DIR__ . '/../helpers/response.php';
 
 function GetEmployeesByName($conn)
@@ -10,7 +11,7 @@ function GetEmployeesByName($conn)
         response(400, "name is required");
     }
 
-    $employees = GetEmployeesByNameRepo($conn, $name);
+    $employees = GetEmployeeByNameRepo($conn, $name);
 
     if ($employees) {
         response(200, "employees retrieved", $employees);
@@ -25,11 +26,11 @@ function CreateEmployee($conn)
     if (empty($body)) {
         response(400, "all fields required");
     }
-    $name = $data['name'] ?? $employee['name'];
-    $birth_date = $data['birth_date'] ?? $employee['birth_date'];
-    $gender = strtolower($data['gender'] ?? $employee['gender']);
-    $position = $data['position'] ?? $employee['position'];
-    $airline_id = $data['airline_id'] ?? $employee['airline_id'];
+    $name = $body['name'] ?? null;
+    $birth_date = $body['birth_date'] ?? null;
+    $gender = isset($body['gender']) ? strtolower($body['gender']) : null;
+    $position = $body['position'] ?? null;
+    $airline_id = $body['airline_id'] ?? null;
 
    
     if (!$name || !$birth_date || !$gender || !$position || !$airline_id) {

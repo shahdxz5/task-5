@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../repositories/AircraftRepo.php';
+require_once __DIR__ . '/../repositories/airlineRepo.php';
 require_once __DIR__ . '/../helpers/response.php';
 
 function GetAircraft($conn)

@@ -6,3 +6,8 @@ function response($code , $message , $data=null){
     echo json_encode(["message" => $message , "data" => $data]);
     exit;
 }
+
+function getRequestBody() {
+    return json_decode(file_get_contents("php://input"), true);
+}
+
